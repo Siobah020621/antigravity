@@ -1,0 +1,390 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Page Transition Gate */
+.gate-transition {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  z-index: 10000;
+  pointer-events: none;
+}
+.gate-half {
+  width: 50%;
+  height: 100%;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #000;
+}
+.gate-left { transform: translateX(0); }
+.gate-right { transform: translateX(0); }
+.gate-opening .gate-left { transform: translateX(-100%); }
+.gate-opening .gate-right { transform: translateX(100%); }
+
+/* Page Transition Gate */
+.gate-transition {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  z-index: 10000;
+  pointer-events: none;
+}
+.gate-half {
+  width: 50%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 0.8s cubic-bezier(0.7, 0, 0.3, 1);
+  background-color: #000;
+}
+.gate-left { transform: translateX(0); }
+.gate-right { transform: translateX(0); }
+.gate-opening .gate-left { transform: translateX(-100%); }
+.gate-opening .gate-right { transform: translateX(100%); }
+
+.japan-page-container 
+{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Map Content for 1440x1024 Coordinates */
+.japan-content-wrapper {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  background: url('images/page_japan/JPBG.jpg') no-repeat center;
+  background-size: cover;
+  flex-shrink: 0;
+  transform-origin: center;
+  transform: scale(min(calc(100vw / 1440), calc(100vh / 1024)));
+}
+
+/* Prefecture Buttons Common */
+.pref-btn {
+    position: absolute;
+    background-color: transparent;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    z-index: 200; /* Increased to ensure it's above all decorative elements */
+    padding: 0;
+    outline: none;
+    outline: none;
+    /* Removed mask-image to prevent tooltip clipping */
+}
+
+.pref-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.6));
+    z-index: 300; /* Bring to very front when hovering */
+}
+
+/* Tooltip Label */
+.pref-btn::after {
+    content: attr(data-name);
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    z-index: 400; /* Ensure tooltip is above everything */
+}
+
+.pref-btn:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Specific adjustment for Hokkaido tooltip to stay on screen */
+.hokkaido::after {
+    top: auto;
+    bottom: -50px;
+}
+.hokkaido:hover::after {
+    transform: translateX(-50%) translateY(0);
+}
+
+.pref-btn:active {
+    transform: scale(0.95);
+    filter: brightness(0.9);
+}
+
+/* Individual Prefectures - Coordinates */
+.hokkaido { width: 359.52px; height: 252.19px; left: 1007.98px; top: 7.84px; background-image: url('images/page_japan/Hokkaido.svg'); }
+.aomori { width: 73.04px; height: 68.27px; left: 1029.46px; top: 253.84px; background-image: url('images/page_japan/Aomoriken.svg'); }
+.akita { width: 52px; height: 86.4px; left: 1022px; top: 310.63px; background-image: url('images/page_japan/Akitaken.svg'); }
+.iwate { width: 59.69px; height: 93.5px; left: 1061.81px; top: 308.5px; background-image: url('images/page_japan/Iwateken.svg'); }
+.yamagata { width: 43.25px; height: 78px; left: 1019.5px; top: 382.5px; background-image: url('images/page_japan/Yamagataken.svg'); }
+.miyagi { width: 58.77px; height: 68.1px; left: 1049.23px; top: 389.1px; background-image: url('images/page_japan/Miyagiken.svg'); }
+.niigata { width: 91.55px; height: 98.5px; left: 940px; top: 416px; background-image: url('images/page_japan/Nīgataken.svg'); }
+.fukushima { width: 81px; height: 61.47px; left: 1003.5px; top: 449px; background-image: url('images/page_japan/Fukushimaken.svg'); }
+.ibaraki { width: 55px; height: 63.84px; left: 1023.5px; top: 504.99px; background-image: url('images/page_japan/Ibaragiken.svg'); }
+.tochigi { width: 43.5px; height: 48.7px; left: 1009px; top: 493.8px; background-image: url('images/page_japan/Tochigiken.svg'); }
+.gunma { width: 53px; height: 55.41px; left: 971.5px; top: 503px; background-image: url('images/page_japan/Gunmaken.svg'); }
+.saitama { width: 51.5px; height: 27px; left: 985px; top: 543px; background-image: url('images/page_japan/Saitamaken.svg'); }
+.chiba { width: 45.93px; height: 59.29px; left: 1034.07px; top: 558px; background-image: url('images/page_japan/Chibaken.svg'); }
+.tokyo { width: 41px; height: 15.99px; left: 997px; top: 564.51px; background-image: url('images/page_japan/Tokyoto.svg'); }
+.kanagawa { width: 43.09px; height: 29.5px; left: 994.91px; top: 576.5px; background-image: url('images/page_japan/Kanagawaken.svg'); }
+.shizuoka { width: 88.68px; height: 59.97px; left: 931.5px; top: 579.03px; background-image: url('images/page_japan/Shizuokaken.svg'); }
+.yamanashi { width: 43.33px; height: 41.52px; left: 961.17px; top: 561.46px; background-image: url('images/page_japan/Yamanashiken.svg'); }
+.nagano { width: 61.49px; height: 99px; left: 925.51px; top: 502px; background-image: url('images/page_japan/Naganoken.svg'); }
+.toyama { width: 43.5px; height: 37.87px; left: 899px; top: 505.5px; background-image: url('images/page_japan/Toyamaken.svg'); }
+.ishikawa { width: 50.07px; height: 80.5px; left: 875.5px; top: 475px; background-image: url('images/page_japan/Ishikawaken.svg'); }
+.gifu { width: 60.01px; height: 69.36px; left: 877px; top: 534.14px; background-image: url('images/page_japan/Gifuken.svg'); }
+.fukui { width: 59px; height: 50.51px; left: 840.5px; top: 544.98px; background-image: url('images/page_japan/Fukuiken.svg'); }
+.aichi { width: 51.5px; height: 44.64px; left: 893px; top: 592.18px; background-image: url('images/page_japan/Aichiken.svg'); }
+.mie { width: 48.06px; height: 84.5px; left: 858.5px; top: 600.5px; background-image: url('images/page_japan/Mieken.svg'); }
+.shiga { width: 29.5px; height: 47px; left: 856px; top: 578.5px; background-image: url('images/page_japan/Shigaken.svg'); }
+.kyoto { width: 49.5px; height: 56.5px; left: 816px; top: 572.5px; background-image: url('images/page_japan/Kyotofu.svg'); }
+.nara { width: 31.15px; height: 48px; left: 844px; top: 627.5px; background-image: url('images/page_japan/Naraken.svg'); }
+.osaka { width: 31px; height: 38.98px; left: 825px; top: 612.52px; background-image: url('images/page_japan/Ōsakafu.svg'); }
+.wakayama { width: 41.38px; height: 52.5px; left: 824.12px; top: 646.5px; background-image: url('images/page_japan/Wakayamaken.svg'); }
+.hyogo { width: 64.5px; height: 78px; left: 784.5px; top: 578.5px; background-image: url('images/page_japan/Hyōgoken.svg'); }
+.tottori { width: 61px; height: 28px; left: 739px; top: 580.5px; background-image: url('images/page_japan/Tottoriken.svg'); }
+.okayama { width: 48.5px; height: 47.23px; left: 745.5px; top: 594.27px; background-image: url('images/page_japan/Okayamaken.svg'); }
+.shimane { width: 80.53px; height: 109px; left: 671px; top: 539px; background-image: url('images/page_japan/Shimaneken.svg'); }
+.hiroshima { width: 64.5px; height: 55.5px; left: 687px; top: 605px; background-image: url('images/page_japan/Hiroshimaken.svg'); }
+.yamaguchi { width: 70.5px; height: 56.5px; left: 634.5px; top: 626px; background-image: url('images/page_japan/Yamaguchiken.svg'); }
+.kagawa { width: 38px; height: 16.55px; left: 758px; top: 645.45px; background-image: url('images/page_japan/Kagawaken.svg'); }
+.tokushima { width: 49px; height: 38.13px; left: 758px; top: 654.5px; background-image: url('images/page_japan/Tokushimaken.svg'); }
+.ehime { width: 74px; height: 53.99px; left: 684.5px; top: 659.51px; background-image: url('images/page_japan/Ehimeken.svg'); }
+.kochi { width: 85px; height: 64.05px; left: 704px; top: 672.95px; background-image: url('images/page_japan/Kōchiken.svg'); }
+.fukuoka { width: 47.52px; height: 49px; left: 599.5px; top: 664px; background-image: url('images/page_japan/Fukuokaken.svg'); }
+.saga { width: 54.83px; height: 100px; left: 560px; top: 618.22px; background-image: url('images/page_japan/Sagaken.svg'); }
+.nagasaki { width: 82.02px; height: 90px; left: 527px; top: 670.5px; background-image: url('images/page_japan/Nagasakiken.svg'); }
+.kumamoto { width: 59px; height: 57.33px; left: 588.5px; top: 705.67px; background-image: url('images/page_japan/Kumamotoken.svg'); }
+.oita { width: 54.5px; height: 56px; left: 629px; top: 676px; background-image: url('images/page_japan/Oitaken.svg'); }
+.miyazaki { width: 54.5px; height: 77.85px; left: 620.5px; top: 724.5px; background-image: url('images/page_japan/Miyazakiken.svg'); }
+.kagoshima { width: 105px; height: 220.57px; left: 534.5px; top: 759px; background-image: url('images/page_japan/Kagoshimaken.svg'); }
+.okinawa { width: 269px; height: 157.5px; left: 1051.5px; top: 813.5px; background-image: url('images/page_japan/Okinawaken.svg'); }
+
+/* Images & Characters */
+.japan-img-flag {
+    position: absolute;
+    width: 374px;
+    height: 250px;
+    left: 109px;
+    top: 38px;
+    background: url('images/page_japan/flag_Japan.png') no-repeat center;
+    background-size: contain;
+    z-index: 5;
+}
+
+.japan-line1 {
+    position: absolute;
+    width: 383px;
+    height: 0px;
+    left: 104px;
+    top: 331px;
+    border: 5px solid #000000;
+    z-index: 5;
+}
+
+.japan-text-jp {
+    position: absolute;
+    width: 201px;
+    height: 98px;
+    left: 195px;
+    top: 350px;
+    background: url('images/page_japan/text_JP.png') no-repeat center;
+    background-size: contain;
+    z-index: 5;
+}
+
+.japan-img-samurai {
+    position: absolute;
+    width: 260px;
+    height: 428px;
+    left: 1px;
+    top: 596px;
+    background: url('images/page_japan/samurai.png') no-repeat center;
+    background-size: contain;
+    z-index: 50;
+}
+
+.japan-img-kabuki {
+    position: absolute;
+    width: 214px;
+    height: 288px;
+    left: 270px;
+    top: 714px;
+    background: url('images/page_japan/kabuki.png') no-repeat center;
+    background-size: contain;
+    transform: matrix(-1, 0, 0, 1, 0, 0);
+    z-index: 50;
+}
+
+/* Naikaku Status Text */
+.japan-text-naikaku-1 {
+    position: absolute;
+    width: 399.61px;
+    height: 77.53px;
+    left: 551px;
+    top: 450px;
+    font-family: 'Zen Maru Gothic';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 70px;
+    text-align: center;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.75);
+    transform: rotate(-20.54deg);
+    z-index: 60;
+    pointer-events: none;
+}
+
+.japan-text-naikaku-2 {
+    position: absolute;
+    width: 355.2px;
+    height: 77.53px;
+    left: 976px;
+    top: 455px;
+    font-family: 'Zen Maru Gothic';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 70px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.75);
+    z-index: 60;
+    pointer-events: none;
+}
+
+.japan-text-naikaku-3 {
+    position: absolute;
+    width: 399.73px;
+    height: 77.53px;
+    left: 699px;
+    top: 700px;
+    font-family: 'Zen Maru Gothic';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 48px;
+    line-height: 70px;
+    text-align: center;
+    letter-spacing: 0.1em;
+    color: #FFFFFF;
+    text-shadow: 0px 4px 4px rgba(0, 0, 0, 0.75);
+    transform: rotate(-17.55deg);
+    z-index: 60;
+    pointer-events: none;
+}
+
+.japan-rect3 {
+    box-sizing: border-box;
+    position: absolute;
+    width: 457px;
+    height: 246px;
+    left: 956px;
+    top: 763px;
+    border: 2px solid #000000;
+    pointer-events: none;
+    z-index: 5;
+}
+
+/* Government Button */
+.japan-button2 {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 49px;
+    gap: 10px;
+    position: absolute;
+    width: 438px;
+    height: 100px;
+    left: 80px;
+    top: 491px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 10px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    z-index: 100;
+}
+
+.japan-button2:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+}
+
+.japan-text-fog {
+    width: 447px;
+    height: 88px;
+    font-family: 'Instrument Sans';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 44px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.japan-text-fog .sub-text {
+    font-size: 24px;
+}
+
+/* Close Button */
+.japan-close-btn {
+    box-sizing: border-box;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 1390px;
+    top: 0px;
+    border: 5px solid #000000;
+    background: #fff url('images/page_japan/close.png') no-repeat center;
+    background-size: cover;
+    z-index: 200;
+    transition: transform 0.2s ease;
+}
+
+.japan-close-btn:hover {
+    transform: scale(1.1);
+}

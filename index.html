@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>臺日韓中政治勢力版圖</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="page1-body">
+
+    <!-- Transition Gate -->
+    <div class="gate-transition" id="gateTransition">
+        <div class="gate-half gate-left" id="gateLeft"></div>
+        <div class="gate-half gate-right" id="gateRight"></div>
+    </div>
+
+    <div class="page1-container">
+        <div class="map-content-wrapper">
+            <!-- Header section (The Design you liked, with SVG style) -->
+            <div class="page-title-section">
+                <h1 class="main-title">臺日韓中政治勢力版圖（TJKC Political landscape）</h1>
+            </div>
+
+            <!-- Map Content Area -->
+            <div class="map-container">
+                <!-- China -->
+                <button class="country-element china" id="country_China" aria-label="China">
+                    <img src="images/page1/country_China.svg" alt="China Map">
+                </button>
+
+                <!-- North Korea (Decoration) -->
+                <div class="n-korea">
+                    <img src="images/page1/NorthKorea(nonclick).svg" alt="North Korea">
+                </div>
+
+                <!-- South Korea -->
+                <button class="country-element s-korea" id="country_SouthKorea" aria-label="South Korea">
+                    <img src="images/page1/country_SouthKorea.svg" alt="South Korea Map">
+                </button>
+
+                <!-- Japan -->
+                <button class="country-element japan" id="country_Japan" aria-label="Japan">
+                    <img src="images/page1/country_Japan.svg" alt="Japan Map">
+                </button>
+
+                <!-- Taiwan -->
+                <button class="country-element taiwan" id="country_Taiwan" aria-label="Taiwan">
+                    <img src="images/page1/country_Taiwan.svg" alt="Taiwan Map">
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const gate = document.getElementById('gateTransition');
+        const gateLeft = document.getElementById('gateLeft');
+        const gateRight = document.getElementById('gateRight');
+
+        // Entry Animation
+        window.onload = () => {
+            const lastCountry = sessionStorage.getItem('lastVisited');
+            if (lastCountry) {
+                let leftImg, rightImg;
+                if (lastCountry === 'taiwan') {
+                    leftImg = 'images/page_taiwan/玉山1.jpg';
+                    rightImg = 'images/page_taiwan/玉山2.jpg';
+                } else if (lastCountry === 'japan') {
+                    leftImg = 'images/page_japan/gintama1.jpg';
+                    rightImg = 'images/page_japan/gintama2.jpg';
+                } else if (lastCountry === 'korea') {
+                    leftImg = 'images/page_korea/Apink1.png';
+                    rightImg = 'images/page_korea/Apink2.png';
+                } else if (lastCountry === 'china') {
+                    leftImg = 'images/page_china/沒有1.jpg';
+                    rightImg = 'images/page_china/沒有2.jpg';
+                }
+                gateLeft.style.backgroundImage = `url('${leftImg}')`;
+                gateRight.style.backgroundImage = `url('${rightImg}')`;
+            }
+
+            setTimeout(() => {
+                gate.classList.add('gate-opening');
+            }, 100);
+        };
+
+        function navigateWithGate(url, country) {
+            let leftImg, rightImg;
+            
+            if (country === 'taiwan') {
+                leftImg = 'images/page_taiwan/玉山1.jpg';
+                rightImg = 'images/page_taiwan/玉山2.jpg';
+            } else if (country === 'japan') {
+                leftImg = 'images/page_japan/gintama1.jpg';
+                rightImg = 'images/page_japan/gintama2.jpg';
+            } else if (country === 'korea') {
+                leftImg = 'images/page_korea/Apink1.png';
+                rightImg = 'images/page_korea/Apink2.png';
+            } else if (country === 'china') {
+                leftImg = 'images/page_china/沒有1.jpg';
+                rightImg = 'images/page_china/沒有2.jpg';
+            }
+
+            gateLeft.style.backgroundImage = `url('${leftImg}')`;
+            gateRight.style.backgroundImage = `url('${rightImg}')`;
+
+            void gate.offsetWidth;
+            gate.classList.remove('gate-opening');
+            
+            sessionStorage.setItem('lastVisited', country);
+
+            setTimeout(() => {
+                window.location.href = url;
+            }, 1600);
+        }
+
+        document.getElementById('country_China').addEventListener('click', () => navigateWithGate('china.html', 'china'));
+        document.getElementById('country_Taiwan').addEventListener('click', () => navigateWithGate('taiwan.html', 'taiwan'));
+        document.getElementById('country_Japan').addEventListener('click', () => navigateWithGate('japan.html', 'japan'));
+        document.getElementById('country_SouthKorea').addEventListener('click', () => navigateWithGate('korea.html', 'korea'));
+    </script>
+</body>
+</html>

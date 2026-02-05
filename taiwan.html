@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中華民國臺灣 - 政治勢力版圖</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="taiwan.css">
+  <link rel="stylesheet" href="taiwan_LY.css">
+</head>
+
+<body>
+  <!-- Transition Gate -->
+  <div class="gate-transition" id="gateTransition">
+      <div class="gate-half gate-left" style="background-image: url('images/page_taiwan/玉山1.jpg');"></div>
+      <div class="gate-half gate-right" style="background-image: url('images/page_taiwan/玉山2.jpg');"></div>
+  </div>
+
+  <div class="taiwan-page-container">
+    <div class="taiwan-content-wrapper">
+        <div class="taiwan-flag"></div>
+        <div class="taiwan-line1"></div>
+        <div class="taiwan-text-tw">
+          <div class="zh">中華民國臺灣</div>
+          <div class="en">(Republic of China, Taiwan)</div>
+        </div>
+        <div class="rect-frame rect1"></div>
+        <div class="rect-frame rect2"></div>
+
+        <!-- Map Layers (Reordered to prevent overlap blocking) -->
+        <!-- Large/Bottom Layers First -->
+        <div class="taiwan-btn btn-new-taipei" data-name="新北市 (New Taipei)"></div>
+        <div class="taiwan-btn btn-taoyuan" data-name="桃園 (Taoyuan)"></div>
+        <div class="taiwan-btn btn-chiayi-country" data-name="嘉義縣 (Chiayi County)"></div>
+        
+        <!-- Other Counties -->
+        <div class="taiwan-btn btn-kinmen" data-name="金門 (Kinmen)"></div>
+        <div class="taiwan-btn btn-matsu" data-name="馬祖 (Matsu)"></div>
+        <div class="taiwan-btn btn-penghu" data-name="澎湖 (Penghu)"></div>
+        <div class="taiwan-btn btn-taitung" data-name="台東 (Taitung)"></div>
+        <div class="taiwan-btn btn-hualien" data-name="花蓮 (Hualien)"></div>
+        <div class="taiwan-btn btn-yilan" data-name="宜蘭 (Yilan)"></div>
+        <div class="taiwan-btn btn-pingtung" data-name="屏東 (Pingtung)"></div>
+        <div class="taiwan-btn btn-kaouhsiung" data-name="高雄 (Kaohsiung)"></div>
+        <div class="taiwan-btn btn-tainan" data-name="台南 (Tainan)"></div>
+        <div class="taiwan-btn btn-yunlin" data-name="雲林 (Yunlin)"></div>
+        <div class="taiwan-btn btn-nantou" data-name="南投 (Nantou)"></div>
+        <div class="taiwan-btn btn-changhua" data-name="彰化 (Changhua)"></div>
+        <div class="taiwan-btn btn-taichung" data-name="台中 (Taichung)"></div>
+        <div class="taiwan-btn btn-miaoli" data-name="苗栗 (Miaoli)"></div>
+
+        <!-- Protected/Small Layers at the VERY END (On Top) -->
+        <div class="taiwan-btn btn-hsinchu-country" data-name="新竹縣 (Hsinchu County)"></div>
+        <div class="taiwan-btn btn-hsinchu-city" data-name="新竹市 (Hsinchu City)"></div>
+        <div class="taiwan-btn btn-chiayi-city" data-name="嘉義市 (Chiayi City)"></div>
+        <div class="taiwan-btn btn-taipei" data-name="台北市 (Taipei)"></div>
+        <div class="taiwan-btn btn-keelung" data-name="基隆 (Keelung)"></div>
+
+        <div class="taiwan-bear bear1"></div>
+        <div class="taiwan-bear bear2"></div>
+        <div class="taiwan-bear bear3"></div>
+
+        <div class="taiwan-gov-button">
+          <div class="taiwan-text-fog">
+            <div>政體</div>
+            <div style="font-size: 24px;">(Form of government)</div>
+          </div>
+        </div>
+        <a href="index.html" class="taiwan-close-btn" id="close-btn">
+          <div class="vector-x"></div>
+        </a>
+    </div>
+  </div>
+
+  <!-- Legislator Info Modal -->
+  <div class="legislator-modal-overlay" id="legislatorModal">
+    <div class="legislator-modal-content">
+      <button class="modal-close-x" id="modalClose">&times;</button>
+      <!-- Selection View (if multiple) -->
+      <div class="leg-list-view" id="legListView" style="display:none;">
+        <h2 class="modal-title">請選擇委員</h2>
+        <div class="leg-selection-grid" id="legGrid"></div>
+      </div>
+
+      <!-- Detail View -->
+      <div class="leg-detail-view" id="legDetailView">
+        <button class="modal-back-btn" id="modalBack" style="display:none;">&larr; 返回列表</button>
+        <div class="leg-photo-circle">
+          <img id="legPhoto" src="" alt="Legislator Photo">
+        </div>
+        <div class="leg-info-container">
+          <h2 id="legName"></h2>
+          <div class="leg-party-tag" id="legParty"></div>
+          <p class="leg-area-desc" id="legArea"></p>
+          
+          <div class="leg-extra-info" id="legExtra">
+            <div class="info-section">
+              <h3>學歷</h3>
+              <ul id="legEducation"></ul>
+            </div>
+            <div class="info-section">
+              <h3>經歷</h3>
+              <ul id="legExperience"></ul>
+            </div>
+          </div>
+
+          <a href="#" target="_blank" class="leg-detail-link" id="legLink">查看更多詳細資料</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+      // Legislator Data Mapping
+      const legislatorData = {
+          "keelung": [
+              {
+                  name: "林沛祥",
+                  party: "國民黨",
+                  photo: "images/page_taiwan/林沛祥KMT.jpg",
+                  area: "基隆市全區",
+                  link: "https://vote.ly.g0v.tw/legislator/11/林沛祥/"
+              }
+          ],
+          "taipei": [
+              { name: "吳思瑤", party: "民進黨", photo: "images/page_taiwan/吳思瑤DPP.jpg", area: "臺北市第1選舉區", link: "https://vote.ly.g0v.tw/legislator/11/吳思瑤/" },
+              { name: "王世堅", party: "民進黨", photo: "images/page_taiwan/王世堅DPP.jpg", area: "臺北市第2選舉區", link: "https://vote.ly.g0v.tw/legislator/11/王世堅/" },
+              { name: "王鴻薇", party: "國民黨", photo: "images/page_taiwan/王鴻薇KMT.jpg", area: "臺北市第3選舉區", link: "https://vote.ly.g0v.tw/legislator/11/王鴻薇/" },
+              { name: "李彥秀", party: "國民黨", photo: "images/page_taiwan/李彥秀KMT.jpg", area: "臺北市第4選舉區", link: "https://vote.ly.g0v.tw/legislator/11/李彥秀/" },
+              { name: "吳沛憶", party: "民進黨", photo: "images/page_taiwan/吳沛憶DPP.jpg", area: "臺北市第5選舉區", link: "https://vote.ly.g0v.tw/legislator/11/吳沛憶/" },
+              { name: "羅智強", party: "國民黨", photo: "images/page_taiwan/羅智強KMT.jpg", area: "臺北市第6選舉區", link: "https://vote.ly.g0v.tw/legislator/11/羅智強/" },
+              { name: "徐巧芯", party: "國民黨", photo: "images/page_taiwan/徐巧芯KMT.jpg", area: "臺北市第7選舉區", link: "https://vote.ly.g0v.tw/legislator/11/徐巧芯/" },
+              { name: "賴士葆", party: "國民黨", photo: "images/page_taiwan/賴士葆KMT.jpg", area: "臺北市第8選舉區", link: "https://vote.ly.g0v.tw/legislator/11/賴士葆/" }
+          ],
+          "new-taipei": [
+              { name: "洪孟楷", party: "國民黨", photo: "images/page_taiwan/洪孟楷KMT.jpg", area: "新北市第1選舉區", link: "https://vote.ly.g0v.tw/legislator/11/洪孟楷/" },
+              { name: "林淑芬", party: "民進黨", photo: "images/page_taiwan/林淑芬DPP.jpg", area: "新北市第2選舉區", link: "https://vote.ly.g0v.tw/legislator/11/林淑芬/" },
+              { name: "李坤城", party: "民進黨", photo: "images/page_taiwan/李坤城DPP.jpg", area: "新北市第3選舉區", link: "https://vote.ly.g0v.tw/legislator/11/李坤城/" },
+              { name: "吳秉叡", party: "民進黨", photo: "images/page_taiwan/吳秉叡DPP.jpg", area: "新北市第4選舉區", link: "https://vote.ly.g0v.tw/legislator/11/吳秉叡/" },
+              { name: "蘇巧慧", party: "民進黨", photo: "images/page_taiwan/蘇巧慧DPP.jpg", area: "新北市第5選舉區", link: "https://vote.ly.g0v.tw/legislator/11/蘇巧慧/" },
+              { name: "張宏陸", party: "民進黨", photo: "images/page_taiwan/張宏陸DPP.jpg", area: "新北市第6選舉區", link: "https://vote.ly.g0v.tw/legislator/11/張宏陸/" },
+              { name: "葉元之", party: "國民黨", photo: "images/page_taiwan/葉元之KMT.jpg", area: "新北市第7選舉區", link: "https://vote.ly.g0v.tw/legislator/11/葉元之/" },
+              { name: "張智倫", party: "國民黨", photo: "images/page_taiwan/張智倫KMT.jpg", area: "新北市第8選舉區", link: "https://vote.ly.g0v.tw/legislator/11/張智倫/" },
+              { name: "林德福", party: "國民黨", photo: "images/page_taiwan/林德福KMT.jpg", area: "新北市第9選舉區", link: "https://vote.ly.g0v.tw/legislator/11/林德福/" },
+              { name: "吳琪銘", party: "民進黨", photo: "images/page_taiwan/吳琪銘DPP.jpg", area: "新北市第10選舉區", link: "https://vote.ly.g0v.tw/legislator/11/吳琪銘/" },
+              { name: "羅明才", party: "國民黨", photo: "images/page_taiwan/羅明才KMT.jpg", area: "新北市第11選舉區", link: "https://vote.ly.g0v.tw/legislator/11/羅明才/" },
+              { name: "廖先翔", party: "國民黨", photo: "images/page_taiwan/廖先翔KMT.jpg", area: "新北市第12選舉區", link: "https://vote.ly.g0v.tw/legislator/11/廖先翔/" }
+          ],
+          "taoyuan": [
+              { name: "牛煦庭", party: "國民黨", photo: "images/page_taiwan/牛煦庭KMT.jpg", area: "桃園市第1選舉區", link: "https://vote.ly.g0v.tw/legislator/11/牛煦庭/" },
+              { name: "涂權吉", party: "國民黨", photo: "images/page_taiwan/涂權吉KMT.jpg", area: "桃園市第2選舉區", link: "https://vote.ly.g0v.tw/legislator/11/涂權吉/" },
+              { name: "魯明哲", party: "國民黨", photo: "images/page_taiwan/魯明哲KMT.jpg", area: "桃園市第3選舉區", link: "https://vote.ly.g0v.tw/legislator/11/魯明哲/" },
+              { name: "萬美玲", party: "國民黨", photo: "images/page_taiwan/萬美玲KMT.jpg", area: "桃園市第4選舉區", link: "https://vote.ly.g0v.tw/legislator/11/萬美玲/" },
+              { name: "呂玉玲", party: "國民黨", photo: "images/page_taiwan/呂玉玲KMT.jpg", area: "桃園市第5選舉區", link: "https://vote.ly.g0v.tw/legislator/11/呂玉玲/" },
+              { name: "邱若華", party: "國民黨", photo: "images/page_taiwan/邱若華KMT.jpg", area: "桃園市第6選舉區", link: "https://vote.ly.g0v.tw/legislator/11/邱若華/" }
+          ],
+          "hsinchu-city": [
+              { name: "鄭正鈐", party: "國民黨", photo: "images/page_taiwan/鄭正鈐KMT.jpg", area: "新竹市全區", link: "https://vote.ly.g0v.tw/legislator/11/鄭正鈐/" }
+          ],
+          "hsinchu-country": [
+              { name: "徐欣瑩", party: "國民黨", photo: "images/page_taiwan/徐欣瑩KMT.jpg", area: "新竹縣第1選舉區", link: "https://vote.ly.g0v.tw/legislator/11/徐欣瑩/" },
+              { name: "林思銘", party: "國民黨", photo: "images/page_taiwan/林思銘KMT.jpg", area: "新竹縣第2選舉區", link: "https://vote.ly.g0v.tw/legislator/11/林思銘/" }
+          ],
+          "miaoli": [
+              { name: "陳超明", party: "無黨籍", photo: "images/page_taiwan/陳超明NONE.jpg", area: "苗栗縣第1選舉區", link: "https://vote.ly.g0v.tw/legislator/11/陳超明/" },
+              { 
+                name: "邱震軍", 
+                party: "國民黨", 
+                photo: "images/page_taiwan/邱震軍KMT.jpg", 
+                area: "苗栗縣第2選舉區", 
+                link: "https://vote.ly.g0v.tw/legislator/11/邱震軍/",
+                education: ["國立暨南國際大學高階經營管理碩士"],
+                experience: [
+                    "苗栗縣苗栗市第11、12屆市長",
+                    "苗栗縣議會第18屆議員",
+                    "中國國民黨苗栗青工會副會長",
+                    "中國國民黨第20、21屆全國黨代表",
+                    "中國國民黨苗栗市黨部第35、36屆主任委員",
+                    "中國國民黨苗栗縣黨部第27、28屆委員"
+                ]
+              }
+          ]
+      };
+
+      window.onload = () => {
+          const gate = document.getElementById('gateTransition');
+          setTimeout(() => {
+              gate.classList.add('gate-opening');
+          }, 100);
+      };
+
+      // Gate Navigation
+      document.getElementById('close-btn').addEventListener('click', function(e) {
+          e.preventDefault();
+          const url = this.getAttribute('href');
+          const gate = document.getElementById('gateTransition');
+          gate.classList.remove('gate-opening');
+          setTimeout(() => {
+              window.location.href = url;
+          }, 1600);
+      });
+
+      // Modal Logic
+      const modal = document.getElementById('legislatorModal');
+      const modalClose = document.getElementById('modalClose');
+      const modalBack = document.getElementById('modalBack');
+      const legListView = document.getElementById('legListView');
+      const legDetailView = document.getElementById('legDetailView');
+      const legGrid = document.getElementById('legGrid');
+
+      document.querySelectorAll('.taiwan-btn').forEach(btn => {
+          btn.addEventListener('click', function() {
+              const countyClass = Array.from(this.classList).find(c => c.startsWith('btn-') && c !== 'btn-close');
+              if (!countyClass) return;
+              
+              const countyKey = countyClass.replace('btn-', ''); // 修正：不要移除 -city 或 -country，以區分新竹縣市
+              const legislators = legislatorData[countyKey];
+
+              if (legislators && legislators.length > 0) {
+                  if (legislators.length === 1) {
+                      showLegislatorDetail(legislators[0], false);
+                  } else {
+                      showLegislatorList(legislators);
+                  }
+                  modal.classList.add('active');
+              }
+          });
+      });
+
+      function showLegislatorList(list) {
+          legListView.style.display = 'block';
+          legDetailView.style.display = 'none';
+          legGrid.innerHTML = '';
+          
+          list.forEach(leg => {
+              const item = document.createElement('div');
+              item.className = 'selection-item';
+              item.innerHTML = `
+                  <div class="mini-photo"><img src="${leg.photo}"></div>
+                  <div class="mini-name">${leg.name}</div>
+                  <div class="mini-party ${leg.party === '國民黨' ? 'p-kmt' : 'p-dpp'}">${leg.party}</div>
+              `;
+              item.onclick = () => showLegislatorDetail(leg, true);
+              legGrid.appendChild(item);
+          });
+      }
+
+      async function showLegislatorDetail(data, showBack) {
+          legListView.style.display = 'none';
+          legDetailView.style.display = 'block';
+          modalBack.style.display = showBack ? 'block' : 'none';
+
+          // Set basic info immediately
+          document.getElementById('legPhoto').src = data.photo;
+          document.getElementById('legName').textContent = data.name;
+          document.getElementById('legArea').textContent = data.area;
+          document.getElementById('legLink').href = data.link;
+          
+          const partyTag = document.getElementById('legParty');
+          partyTag.textContent = data.party;
+          partyTag.className = 'leg-party-tag';
+          if (data.party === '國民黨') partyTag.classList.add('party-kmt');
+          if (data.party === '民進黨') partyTag.classList.add('party-dpp');
+          if (data.party === '無黨籍') partyTag.classList.add('party-ind');
+
+          // Check for manual fallback data
+          if (data.education && data.experience) {
+              document.getElementById('legEducation').innerHTML = data.education.map(item => `<li>${item}</li>`).join('');
+              document.getElementById('legExperience').innerHTML = data.experience.map(item => `<li>${item}</li>`).join('');
+              return; // 使用手動資料及跳出 API 請求
+          }
+
+          // Reset extra info
+          document.getElementById('legEducation').innerHTML = "<li>加載中...</li>";
+          document.getElementById('legExperience').innerHTML = "<li>加載中...</li>";
+
+          // Fetch more details from LYAPI
+          try {
+              const apiUrl = `https://v2.ly.govapi.tw/legislators?屆=11&委員姓名=${encodeURIComponent(data.name)}`;
+              const response = await fetch(apiUrl);
+              const json = await response.json();
+              
+              if (json.legislators && json.legislators.length > 0) {
+                  const leg = json.legislators[0];
+                  document.getElementById('legEducation').innerHTML = leg.學歷.map(item => `<li>${item}</li>`).join('');
+                  document.getElementById('legExperience').innerHTML = leg.經歷.slice(0, 5).map(item => `<li>${item}</li>`).join('');
+              } else {
+                  throw new Error("No data");
+              }
+          } catch (err) {
+              document.getElementById('legEducation').innerHTML = "<li>暫無延伸資料</li>";
+              document.getElementById('legExperience').innerHTML = "<li>暫無延伸資料</li>";
+          }
+      }
+
+      modalBack.onclick = () => {
+          legListView.style.display = 'block';
+          legDetailView.style.display = 'none';
+      };
+
+      modalClose.addEventListener('click', () => {
+          modal.classList.remove('active');
+      });
+
+      window.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('active');
+      });
+  </script>
+</body>
+</html>

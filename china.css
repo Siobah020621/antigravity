@@ -1,0 +1,217 @@
+/* Page Transition Gate - Subpage Version */
+.gate-transition {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  z-index: 10000;
+  pointer-events: none;
+}
+.gate-half {
+  width: 50%;
+  height: 100%;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #000;
+}
+.gate-left { transform: translateX(0); }
+.gate-right { transform: translateX(0); }
+.gate-opening .gate-left { transform: translateX(-100%); }
+.gate-opening .gate-right { transform: translateX(100%); }
+
+.china-page-container 
+{
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* Map Content for 1440x1024 Coordinates */
+.china-content-wrapper {
+    position: relative;
+    width: 1440px;
+    height: 1024px;
+    background: url('images/page_china/BG.jpg') no-repeat center;
+    background-size: cover;
+    flex-shrink: 0;
+    transform-origin: center;
+    transform: scale(min(calc(100vw / 1440), calc(100vh / 1024)));
+}
+
+/* button/button4 */
+.china-button4
+{
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 49px;
+    gap: 10px;
+    position: absolute;
+    width: 438px;
+    height: 100px;
+    left: 5px;
+    top: 910px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 10px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.china-button4:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.4);
+    transform: scale(1.02);
+}
+
+.china-button4:active {
+    transform: scale(0.98);
+}
+
+/* text/button_FOG */
+.china-text-fog {
+    width: 447px;
+    height: 88px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 44px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.china-text-fog .sub-text {
+    font-size: 24px;
+}
+
+/* button/China */
+.china-pink-map {
+    position: absolute;
+    width: 981px;
+    height: 771.86px;
+    left: 440px;
+    top: 26.14px;
+    background: url('images/page_china/China.png') no-repeat center;
+    background-size: contain;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.china-pink-map:hover {
+    transform: scale(1.02);
+    filter: brightness(1.05);
+}
+
+.china-pink-map:active {
+    transform: scale(0.98);
+}
+
+/* button/close */
+.china-close-btn {
+    box-sizing: border-box;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 1380px; /* Adjusted slightly to fit within 1440 */
+    top: 10px;
+    border: 3.5px solid #000000;
+    background: #fff url('images/page_china/close.png') no-repeat center;
+    background-size: cover;
+    cursor: pointer;
+    z-index: 100;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.china-close-btn:hover {
+    transform: scale(1.1);
+    filter: brightness(0.9);
+}
+
+.china-close-btn:active {
+    transform: scale(0.9);
+}
+
+/* text/text_CN */
+.china-text-cn {
+    position: absolute;
+    width: 495px;
+    height: 197px;
+    left: -18px;
+    top: 348px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 49px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #000000;
+}
+
+.china-text-cn .sub-text {
+    font-size: 28px;
+}
+
+/* img/line1 */
+.china-line1 {
+    position: absolute;
+    width: 383px;
+    height: 0px;
+    left: 38px;
+    top: 331px;
+    border: 5px solid #000000;
+}
+
+/* img/control */
+.china-img-control {
+    position: absolute;
+    width: 328px;
+    height: 279px;
+    left: 60px;
+    top: 656px;
+    background: url('images/page_china/control.png') no-repeat center;
+    background-size: contain;
+}
+
+/* img/XiWinnie */
+.china-img-xiwinnie {
+    position: absolute;
+    width: 310px;
+    height: 431px;
+    left: 416px;
+    top: 593px;
+    background: url('images/page_china/XiWinnie.png') no-repeat center;
+    background-size: contain;
+    transform: matrix(1, 0, 0, 1, 0, 0);
+}
+
+/* img/flag_China_PRC */
+.china-img-flag {
+    position: absolute;
+    width: 374px;
+    height: 250px;
+    left: 43px;
+    top: 38px;
+    background: url('images/page_china/flag_China_PRC.png') no-repeat center;
+    background-size: contain;
+}

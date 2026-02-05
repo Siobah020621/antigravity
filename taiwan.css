@@ -1,0 +1,294 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  overflow: hidden;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Page Transition Gate */
+.gate-transition {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  z-index: 10000;
+  pointer-events: none;
+}
+.gate-half {
+  width: 50%;
+  height: 100%;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #000;
+}
+.gate-left { transform: translateX(0); }
+.gate-right { transform: translateX(0); }
+.gate-opening .gate-left { transform: translateX(-100%); }
+.gate-opening .gate-right { transform: translateX(100%); }
+
+.taiwan-page-container 
+{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Map Content for 1440x1024 Coordinates */
+.taiwan-content-wrapper {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  background: #000;
+  flex-shrink: 0;
+  transform-origin: center;
+  transform: scale(min(calc(100vw / 1440), calc(100vh / 1024)));
+}
+
+/* Background image with 60% opacity (inside wrapper now) */
+.taiwan-content-wrapper::before 
+{
+  content: '';
+  position: absolute; inset: 0;
+  background: url('images/page_taiwan/TWBG.jpg') no-repeat center;
+  background-size: cover;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+/* Common County Button Styles */
+.taiwan-btn 
+{
+  position: absolute;
+  background-size: contain; 
+  background-repeat: no-repeat; 
+  background-position: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease;
+  z-index: 80;
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  outline: none;
+}
+
+.taiwan-btn:hover { 
+  transform: scale(1.05); 
+  filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 255, 255, 0.7));
+  z-index: 150; 
+}
+
+/* Tooltip Label */
+.taiwan-btn::after {
+  content: attr(data-name);
+  position: absolute;
+  top: -45px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.3);
+  backdrop-filter: blur(10px);
+  z-index: 400;
+}
+
+.taiwan-btn:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Specific adjustment for New Taipei City tooltip to stay on screen */
+.btn-new-taipei::after {
+  top: auto;
+  bottom: -40px;
+}
+.btn-new-taipei:hover::after {
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- Area Fills --- */
+.btn-kinmen { width: 103.76px; height: 51.3px; left: 604px; top: 277px; background-image: url('images/page_taiwan/Kinmen.svg'); }
+.btn-matsu { width: 69.72px; height: 140.75px; left: 632px; top: 48.12px; background-image: url('images/page_taiwan/Matsu.svg'); }
+.btn-penghu { width: 115.08px; height: 179.14px; left: 607.42px; top: 452.5px; background-image: url('images/page_taiwan/Penghu.svg'); }
+.btn-taitung { width: 267.15px; height: 445.5px; left: 988.85px; top: 553.5px; background-image: url('images/page_taiwan/Taitung.svg'); }
+.btn-hualien { width: 211.27px; height: 365.12px; left: 1057.73px; top: 288.19px; background-image: url('images/page_taiwan/Hualien.svg'); }
+.btn-yilan { width: 171px; height: 197.31px; left: 1151.5px; top: 105.38px; background-image: url('images/page_taiwan/Yilan.svg'); }
+.btn-pingtung { width: 154.74px; height: 288.7px; left: 884.26px; top: 719.97px; background-image: url('images/page_taiwan/Pingtung.svg'); }
+.btn-kaouhsiung { width: 236px; height: 288.35px; left: 837px; top: 549.5px; background-image: url('images/page_taiwan/Kaouhsiung.svg'); }
+.btn-tainan { width: 166.65px; height: 154.2px; left: 797.85px; top: 564.67px; background-image: url('images/page_taiwan/Tainan.svg'); }
+.btn-chiayi-country { width: 205.19px; height: 121.5px; left: 822.49px; top: 503.5px; background-image: url('images/page_taiwan/Chiayi_country.svg'); z-index: 70; }
+.btn-chiayi-country:hover { z-index: 90; }
+.btn-chiayi-city { width: 35.18px; height: 26.92px; left: 897.5px; top: 535.02px; background-image: url('images/page_taiwan/Chiayi_city.svg'); z-index: 100; }
+.btn-chiayi-city:hover { 
+  z-index: 200; 
+  transform: scale(1.2); 
+  filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.btn-chiayi-city::before { content: ''; position: absolute; inset: -15px; z-index: -1; }
+.btn-yunlin { width: 161.81px; height: 97.48px; left: 827.19px; top: 439.02px; background-image: url('images/page_taiwan/Yunlin.svg'); }
+.btn-nantou { width: 197.33px; height: 226.12px; left: 959.7px; top: 325.38px; background-image: url('images/page_taiwan/Nantou.svg'); }
+.btn-changhua { width: 110.86px; height: 118.29px; left: 869.48px; top: 340.71px; background-image: url('images/page_taiwan/Changhua.svg'); }
+.btn-taichung { width: 257.42px; height: 127.5px; left: 925.47px; top: 265.5px; background-image: url('images/page_taiwan/Taichung.svg'); }
+.btn-miaoli { width: 168.76px; height: 130.94px; left: 965.74px; top: 177.56px; background-image: url('images/page_taiwan/Miaoli.svg'); }
+.btn-hsinchu-country { width: 135.5px; height: 145.8px; left: 1039px; top: 118.7px; background-image: url('images/page_taiwan/Hsinchu_country.svg'); }
+.btn-hsinchu-city { width: 31.26px; height: 46.31px; left: 1039px; top: 138.5px; background-image: url('images/page_taiwan/Hsinchu_city.svg'); }
+.btn-taoyuan { width: 131.51px; height: 151.59px; left: 1060.5px; top: 69.5px; background-image: url('images/page_taiwan/Taoyuan.svg'); }
+.btn-new-taipei { width: 183.93px; height: 183.94px; left: 1144.89px; top: 13.03px; background-image: url('images/page_taiwan/New_Taipei.svg'); z-index: 70; }
+.btn-new-taipei:hover { z-index: 90; }
+.btn-taipei { width: 54.04px; height: 71.57px; left: 1187.5px; top: 43.5px; background-image: url('images/page_taiwan/Taipei.svg'); z-index: 100; }
+.btn-taipei:hover { 
+  z-index: 200; 
+  transform: scale(1.2); 
+  filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.btn-taipei::before { content: ''; position: absolute; inset: -15px; z-index: -1; }
+.btn-keelung { width: 48px; height: 30.5px; left: 1233.5px; top: 53.5px; background-image: url('images/page_taiwan/Keelung.svg'); z-index: 100; }
+.btn-keelung:hover { 
+  z-index: 200; 
+  transform: scale(1.2); 
+  filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.btn-keelung::before { content: ''; position: absolute; inset: -15px; z-index: -1; }
+
+/* Flag */
+.taiwan-flag {
+    position: absolute;
+    width: 374px;
+    height: 250px;
+    left: 89px;
+    top: 27px;
+    background: url('images/page_taiwan/flag_Tawain_ROC.jpg') no-repeat center;
+    background-size: contain;
+    z-index: 10;
+}
+
+/* Line under Flag */
+.taiwan-line1 {
+    position: absolute;
+    width: 383px;
+    height: 0px;
+    left: 85px;
+    top: 324px;
+    border: 5px solid #000000;
+    z-index: 10;
+}
+
+/* Text: Republic of China, Taiwan */
+.taiwan-text-tw {
+    position: absolute;
+    width: 611px;
+    height: 98px;
+    left: -28px;
+    top: 345px;
+    font-family: 'Instrument Sans', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 49px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #000000;
+    z-index: 10;
+}
+
+.taiwan-text-tw .en {
+    font-size: 28px;
+}
+
+/* Bears */
+.taiwan-bear {
+    position: absolute;
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 30;
+}
+.bear3 { width: 171px; height: 286px; left: 0px; top: 738px; background-image: url('images/page_taiwan/bear3.png'); }
+.bear2 { width: 171px; height: 268px; left: 192px; top: 757px; background-image: url('images/page_taiwan/bear2.png'); }
+.bear1 { width: 216px; height: 339px; left: 363px; top: 685px; background-image: url('images/page_taiwan/bear1.png'); }
+
+/* Form of Government Button */
+.taiwan-gov-button {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 49px;
+    gap: 10px;
+    position: absolute;
+    width: 438px;
+    height: 100px;
+    left: 43px;
+    top: 511px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 10px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    z-index: 30;
+}
+.taiwan-gov-button:hover { background: rgba(255, 255, 255, 0.1); transform: scale(1.02); }
+
+.taiwan-text-fog {
+    width: 447px;
+    height: 88px;
+    font-size: 36px;
+    line-height: 44px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+}
+
+/* Reference Rectangles */
+.rect-frame {
+    box-sizing: border-box;
+    position: absolute;
+    border: 2px solid #000000;
+    pointer-events: none;
+    z-index: 5;
+}
+.rect1 { width: 290px; height: 181px; left: 522px; top: 31px; }
+.rect2 { width: 290px; height: 138px; left: 522px; top: 234px; }
+
+/* Close Button */
+.taiwan-close-btn {
+    box-sizing: border-box;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 1390px;
+    top: -1px;
+    border: 3.5px solid #000000;
+    background: #fff url('images/page_taiwan/close.jpg') no-repeat center;
+    background-size: cover;
+    z-index: 100;
+    transition: transform 0.2s ease;
+}
+.taiwan-close-btn:hover { transform: scale(1.1); }
+

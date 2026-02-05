@@ -1,0 +1,296 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000;
+  overflow: hidden;
+  font-family: 'Instrument Sans', sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Page Transition Gate */
+.gate-transition {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  z-index: 10000;
+  pointer-events: none;
+}
+.gate-half {
+  width: 50%;
+  height: 100%;
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: #000;
+}
+.gate-left { transform: translateX(0); }
+.gate-right { transform: translateX(0); }
+.gate-opening .gate-left { transform: translateX(-100%); }
+.gate-opening .gate-right { transform: translateX(100%); }
+
+.korea-page-container 
+{
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #000;
+}
+
+/* Map Content for 1440x1024 Coordinates */
+.korea-content-wrapper {
+  position: relative;
+  width: 1440px;
+  height: 1024px;
+  background-color: #000;
+  flex-shrink: 0;
+  transform-origin: center;
+  transform: scale(min(calc(100vw / 1440), calc(100vh / 1024)));
+}
+
+/* Background image with 60% opacity (inside wrapper) */
+.korea-content-wrapper::before 
+{
+  content: '';
+  position: absolute; inset: 0;
+  background: url('images/page_korea/KRBG.jpg') no-repeat center;
+  background-size: cover;
+  opacity: 0.6;
+  z-index: 0;
+}
+
+/* Interactive Buttons Common */
+.korea-btn {
+    position: absolute;
+    background-color: transparent;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+    z-index: 80;
+    padding: 0;
+    outline: none;
+}
+
+.korea-btn:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1) drop-shadow(0 0 15px rgba(255, 255, 255, 0.7));
+    z-index: 150;
+}
+
+/* Tooltip Label */
+.korea-btn::after {
+    content: attr(data-name);
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px);
+    z-index: 400;
+}
+
+.korea-btn:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Individual Regions - Positions from Prompt */
+.sejong { width: 46.61px; height: 75.49px; left: 857.2px; top: 353.52px; background-image: url('images/page_korea/Sejong_City.svg'); z-index: 100; }
+.sejong:hover {
+    z-index: 200;
+    transform: scale(1.2);
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.jeju { width: 135.18px; height: 65.13px; left: 700.07px; top: 941.37px; background-image: url('images/page_korea/Jeju_Special_Self-Governing_Province.svg'); }
+.s-gyeongsang { width: 275.9px; height: 240.53px; left: 932.79px; top: 510.56px; background-image: url('images/page_korea/South_Gyeongsang_Province.svg'); }
+.n-gyeongsang { width: 298.52px; height: 293.36px; left: 970.48px; top: 281.31px; background-image: url('images/page_korea/North_Gyeongsang_Province.svg'); z-index: 70; }
+.n-gyeongsang:hover { z-index: 90; }
+.s-jeolla { width: 460.27px; height: 291.87px; left: 516px; top: 589.03px; background-image: url('images/page_korea/South_Jeolla_Province.svg'); z-index: 70; }
+.s-jeolla:hover { z-index: 90; }
+.n-jeolla { width: 277.03px; height: 159.77px; left: 711.87px; top: 463.95px; background-image: url('images/page_korea/North_Jeolla_Special_Self-Governing_Province.svg'); }
+.s-chungcheong { width: 281.47px; height: 200.87px; left: 663.59px; top: 298.23px; background-image: url('images/page_korea/South_Chungcheong_Province.svg'); z-index: 70; }
+.s-chungcheong:hover { z-index: 90; }
+.n-chungcheong { width: 230.17px; height: 230.28px; left: 882.12px; top: 261.3px; background-image: url('images/page_korea/North_Chungcheong_Province.svg'); z-index: 70; }
+.n-chungcheong:hover { z-index: 90; }
+.gangwon { width: 376.59px; height: 292.98px; left: 855.51px; top: 10px; background-image: url('images/page_korea/Gangwon_Special_Self-Governing_Province.svg'); }
+.gyeonggi { width: 221.57px; height: 261.05px; left: 757.78px; top: 66.93px; background-image: url('images/page_korea/Gyeonggi_Province.svg'); z-index: 70; }
+.gyeonggi:hover { z-index: 90; }
+.ulsan { width: 81.71px; height: 75.09px; left: 1168.78px; top: 544.71px; background-image: url('images/page_korea/Ulsan_Metropolitan_City.svg'); }
+.daejeon { width: 51.7px; height: 59.45px; left: 878.04px; top: 399.31px; background-image: url('images/page_korea/Daejeon_Metropolitan_City.svg'); z-index: 100; }
+.daejeon:hover {
+    z-index: 200;
+    transform: scale(1.2);
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.gwangju { width: 60.77px; height: 37.95px; left: 778.96px; top: 630.06px; background-image: url('images/page_korea/Gwangju_Metropolitan_City.svg'); z-index: 100; }
+.gwangju:hover { 
+    z-index: 200; 
+    transform: scale(1.2); 
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.incheon { width: 138.78px; height: 151.4px; left: 663.59px; top: 155.55px; background-image: url('images/page_korea/Incheon_Metropolitan_City.svg'); }
+.daegu { width: 90.37px; height: 132.32px; left: 1063.66px; top: 433.63px; background-image: url('images/page_korea/Daegu_Metropolitan_City.svg'); z-index: 100; }
+.daegu:hover {
+    z-index: 200;
+    transform: scale(1.2);
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+.busan { width: 87.27px; height: 73.34px; left: 1138.14px; top: 607.49px; background-image: url('images/page_korea/Busan_Metropolitan_City.svg'); }
+.seoul { width: 67.44px; height: 49.89px; left: 799.03px; top: 178.22px; background-image: url('images/page_korea/Seoul_Special_City.svg'); z-index: 100; }
+.seoul:hover { 
+    z-index: 200; 
+    transform: scale(1.2); 
+    filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 255, 255, 0.9));
+}
+
+/* Decorations */
+.korea-flag {
+    position: absolute;
+    width: 374px;
+    height: 250px;
+    left: 109px;
+    top: 38px;
+    background: url('images/page_korea/flag_Korea.jpg') no-repeat center;
+    background-size: contain;
+    z-index: 10;
+}
+
+.korea-line1 {
+    position: absolute;
+    width: 383px;
+    height: 0px;
+    left: 104px;
+    top: 331px;
+    border: 5px solid #000000;
+    z-index: 10;
+}
+
+.korea-text-title {
+    position: absolute;
+    width: 400px;
+    height: 120px;
+    left: 95px;
+    top: 345px;
+    font-family: 'Instrument Sans', sans-serif;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #000;
+    z-index: 10;
+}
+
+.kr-title { font-size: 40px; font-weight: 500; letter-spacing: 0.1em; }
+.en-title { font-size: 28px; }
+
+.korea-img-traditional {
+    position: absolute;
+    width: 205px;
+    height: 357px;
+    left: 207px;
+    top: 651px;
+    background: url('images/page_korea/traditionalKR.png') no-repeat center;
+    background-size: contain;
+    z-index: 20;
+}
+
+.korea-img-kpop {
+    position: absolute;
+    width: 477px;
+    height: 221px;
+    left: 963px;
+    top: 803px;
+    background: url('images/page_korea/Kpop.png') no-repeat center;
+    background-size: contain;
+    z-index: 20;
+}
+
+/* Government Button */
+.korea-button-gov {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 6px 49px;
+    gap: 10px;
+    position: absolute;
+    width: 438px;
+    height: 100px;
+    left: 73px;
+    top: 508px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 10px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(20px);
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    z-index: 100;
+}
+
+.korea-button-gov:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: scale(1.02);
+}
+
+.korea-text-fog {
+    width: 447px;
+    height: 88px;
+    font-family: 'Instrument Sans';
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 44px;
+    text-align: center;
+    letter-spacing: 0.05em;
+    color: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.korea-text-fog .sub-text {
+    font-size: 24px;
+}
+
+/* Close Button */
+.korea-close-btn {
+    box-sizing: border-box;
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    left: 1390px;
+    top: 0px;
+    border: 3.5px solid #000000;
+    background: #fff url('images/page_korea/close.jpg') no-repeat center;
+    background-size: cover;
+    z-index: 500;
+    transition: transform 0.2s ease;
+}
+
+.korea-close-btn:hover {
+    transform: scale(1.1);
+}

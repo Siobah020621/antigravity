@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中華人民共和國 - 政治勢力版圖</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="china.css">
+</head>
+<body>
+    <!-- Transition Gate: Start CLOSED (no gate-opening class) -->
+    <div class="gate-transition" id="gateTransition">
+        <div class="gate-half gate-left" style="background-image: url('images/page_china/沒有1.jpg');"></div>
+        <div class="gate-half gate-right" style="background-image: url('images/page_china/沒有2.jpg');"></div>
+    </div>
+
+    <div class="china-page-container">
+        <div class="china-content-wrapper">
+            <!-- Flag -->
+            <div class="china-img-flag"></div>
+            
+            <!-- Divider Line -->
+            <div class="china-line1"></div>
+            
+            <!-- Main Text -->
+            <div class="china-text-cn">
+                <span>中華人民共和國</span>
+                <span class="sub-text">(People's Republic of China, China)</span>
+            </div>
+            
+            <!-- Pink Map Area -->
+            <div class="china-pink-map"></div>
+            
+            <!-- Xi Winnie Image -->
+            <div class="china-img-xiwinnie"></div>
+            
+            <!-- Control Hand Image -->
+            <div class="china-img-control"></div>
+            
+            <!-- Button/FOG -->
+            <div class="china-button4">
+                <div class="china-text-fog">
+                    <span>政體</span>
+                    <span class="sub-text">(Form of government)</span>
+                </div>
+            </div>
+            
+            <!-- Close Button (Back to Map) -->
+            <a href="index.html" class="china-close-btn" id="close-china"></a>
+        </div>
+    </div>
+
+    <script>
+      window.onload = () => {
+          const gate = document.getElementById('gateTransition');
+          // Start entry animation (opening)
+          setTimeout(() => {
+              gate.classList.add('gate-opening');
+          }, 100);
+      };
+
+      // Exit animation (closing)
+      document.getElementById('close-china').addEventListener('click', function(e) {
+          e.preventDefault();
+          const url = this.getAttribute('href');
+          const gate = document.getElementById('gateTransition');
+          
+          // Remove opening class to close the doors
+          gate.classList.remove('gate-opening');
+          
+          setTimeout(() => {
+              window.location.href = url;
+          }, 1600);
+      });
+    </script>
+</body>
+</html>

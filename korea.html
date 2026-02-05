@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>大韓民國 - 政治勢力版圖</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="korea.css">
+</head>
+<body>
+  <!-- Transition Gate -->
+  <div class="gate-transition" id="gateTransition">
+      <div class="gate-half gate-left" style="background-image: url('images/page_korea/Apink1.png');"></div>
+      <div class="gate-half gate-right" style="background-image: url('images/page_korea/Apink2.png');"></div>
+  </div>
+
+    <div class="korea-page-container">
+        <div class="korea-content-wrapper">
+            <!-- Background elements -->
+            <div class="korea-flag"></div>
+            <div class="korea-line1"></div>
+            <div class="korea-text-title">
+                <div class="kr-title">大韓民國</div>
+                <div class="en-title">(South Korea)</div>
+            </div>
+            
+            <div class="korea-img-traditional"></div>
+            <div class="korea-img-kpop"></div>
+            
+            <!-- Interactive Map Buttons -->
+            <div class="korea-map-regions">
+                <!-- Level 1: Base Provinces (Bottom Layer) -->
+                <button class="korea-btn gyeonggi" data-name="京畿道 (Gyeonggi)"></button>
+                <button class="korea-btn n-chungcheong" data-name="忠清北道 (North Chungcheong)"></button>
+                <button class="korea-btn s-chungcheong" data-name="忠清南道 (South Chungcheong)"></button>
+                <button class="korea-btn s-jeolla" data-name="全羅南道 (South Jeolla)"></button>
+                <button class="korea-btn gangwon" data-name="江原道 (Gangwon)"></button>
+                <button class="korea-btn n-gyeongsang" data-name="慶尚北道 (North Gyeongsang)"></button>
+                <button class="korea-btn s-gyeongsang" data-name="慶尚南道 (South Gyeongsang)"></button>
+                <button class="korea-btn n-jeolla" data-name="全北特別自治道 (North Jeolla)"></button>
+                <button class="korea-btn jeju" data-name="濟州特別自治道 (Jeju)"></button>
+
+                <!-- Level 2: Coastal/Independent Cities -->
+                <button class="korea-btn incheon" data-name="仁川廣域市 (Incheon)"></button>
+                <button class="korea-btn daegu" data-name="大邱廣域市 (Daegu)"></button>
+                <button class="korea-btn ulsan" data-name="蔚山廣域市 (Ulsan)"></button>
+                <button class="korea-btn busan" data-name="釜山廣域市 (Busan)"></button>
+
+                <!-- Level 3: Most Interior Protected Cities (Top Layer) -->
+                <button class="korea-btn seoul" data-name="首爾特別市 (Seoul)"></button>
+                <button class="korea-btn sejong" data-name="世宗特別自治市 (Sejong)"></button>
+                <button class="korea-btn daejeon" data-name="大田廣域市 (Daejeon)"></button>
+                <button class="korea-btn gwangju" data-name="光州廣域市 (Gwangju)"></button>
+            </div>
+
+            <!-- Government Button -->
+            <div class="korea-button-gov">
+                <div class="korea-text-fog">
+                    政體<br>
+                    <span class="sub-text">(Form of government)</span>
+                </div>
+            </div>
+
+            <!-- Close Button -->
+            <a href="index.html" class="korea-close-btn" id="close-btn">
+                <div class="vector-x"></div>
+            </a>
+        </div>
+    </div>
+    <script>
+      window.onload = () => {
+          const gate = document.getElementById('gateTransition');
+          setTimeout(() => {
+              gate.classList.add('gate-opening');
+          }, 100);
+      };
+
+      document.getElementById('close-btn').addEventListener('click', function(e) {
+          e.preventDefault();
+          const url = this.getAttribute('href');
+          const gate = document.getElementById('gateTransition');
+          gate.classList.remove('gate-opening');
+          setTimeout(() => {
+              window.location.href = url;
+          }, 1600);
+      });
+    </script>
+</body>
+</html>

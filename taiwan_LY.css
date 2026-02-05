@@ -1,0 +1,271 @@
+/* --- Legislator Modal Styles --- */
+.legislator-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.legislator-modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.legislator-modal-content {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 40px;
+    width: 500px;
+    padding: 60px 40px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+    transform: translateY(30px);
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.legislator-modal-overlay.active .legislator-modal-content {
+    transform: translateY(0);
+}
+
+.modal-close-x {
+    position: absolute;
+    top: 25px;
+    right: 30px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 32px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+    z-index: 100; /* 確保在最前方 */
+}
+.modal-close-x:hover { opacity: 1; }
+
+.leg-photo-circle {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    overflow: hidden;
+    margin: 0 auto 30px; /* 確保水平置中 */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    background: #222;
+    display: block; /* 改回 block，用 margin auto 置中更穩定 */
+    position: relative;
+    padding: 0;
+}
+
+.leg-photo-circle img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center 20%; /* 稍微往上一點點，通常是人臉位置 */
+    border: none;
+    max-width: none;
+}
+
+.leg-info-container h2 {
+    color: white;
+    font-size: 42px;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.leg-party-tag {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: 500;
+    margin-bottom: 25px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: default;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Party Specific Hover Effects */
+.leg-party-tag.party-kmt:hover {
+    background: #000095; /* KMT Blue */
+    box-shadow: 0 0 20px rgba(0, 0, 149, 0.6);
+    transform: scale(1.1);
+}
+
+.leg-party-tag.party-dpp:hover {
+    background: #1B9431; /* DPP Green */
+    box-shadow: 0 0 20px rgba(27, 148, 49, 0.6);
+    transform: scale(1.1);
+}
+
+.leg-party-tag.party-ind:hover {
+    background: #808080; /* Independent Gray */
+    box-shadow: 0 0 20px rgba(128, 128, 128, 0.6);
+    transform: scale(1.1);
+}
+
+.leg-area-desc {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 22px;
+    margin-bottom: 25px;
+}
+
+/* API Extra Info Styles */
+.leg-extra-info {
+    width: 100%;
+    max-height: 300px;
+    overflow-y: auto;
+    margin-bottom: 30px;
+    text-align: left;
+    padding: 0 10px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.2) transparent;
+}
+
+.info-section {
+    margin-bottom: 20px;
+}
+
+.info-section h3 {
+    color: #4facfe;
+    font-size: 18px;
+    margin-bottom: 10px;
+    border-left: 3px solid #4facfe;
+    padding-left: 10px;
+    letter-spacing: 1px;
+}
+
+.info-section ul {
+    margin: 0;
+    padding-left: 20px;
+    list-style: disc;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.info-section li {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 5px;
+}
+
+/* Multi-Legislator Selection View */
+.modal-title {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.leg-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 20px;
+    max-height: 500px;
+    overflow-y: auto;
+    padding: 10px;
+    scrollbar-width: thin;
+}
+
+.selection-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.selection-item:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px);
+    border-color: #4facfe;
+}
+
+.mini-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.mini-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.mini-name {
+    color: white;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.mini-party {
+    font-size: 14px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.p-kmt { background: rgba(0, 0, 149, 0.3); color: #88cfff; }
+.p-dpp { background: rgba(0, 149, 0, 0.3); color: #88ff88; }
+
+.modal-back-btn {
+    position: absolute; /* 修改為絕對定位 */
+    top: 25px;
+    left: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #4facfe;
+    font-size: 16px;
+    padding: 8px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.modal-back-btn:hover {
+    background: rgba(79, 172, 254, 0.2);
+    color: white;
+}
+
+.leg-detail-link {
+    display: inline-block;
+    color: #4facfe;
+    text-decoration: none;
+    font-size: 18px;
+    padding: 12px 30px;
+    border: 1px solid rgba(79, 172, 254, 0.4);
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    background: rgba(79, 172, 254, 0.05);
+    margin-top: 10px;
+}
+
+.leg-detail-link:hover {
+    background: rgba(79, 172, 254, 0.2);
+    border-color: #4facfe;
+    box-shadow: 0 0 15px rgba(79, 172, 254, 0.3);
+}

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本 - 政治勢力版圖</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="japan.css">
+</head>
+<body>
+  <!-- Transition Gate -->
+  <div class="gate-transition" id="gateTransition">
+      <div class="gate-half gate-left" style="background-image: url('images/page_japan/gintama1.jpg');"></div>
+      <div class="gate-half gate-right" style="background-image: url('images/page_japan/gintama2.jpg');"></div>
+  </div>
+
+  <div class="japan-page-container">
+    <div class="japan-content-wrapper">
+        <!-- Background images / Characters -->
+        <div class="japan-img-flag"></div>
+        <div class="japan-line1"></div>
+        <div class="japan-text-jp"></div>
+        
+        <div class="japan-img-samurai"></div>
+        <div class="japan-img-kabuki"></div>
+        
+        <!-- Text Overlays -->
+        <div class="japan-text-naikaku-1">內閣重組改選中</div>
+        <div class="japan-text-naikaku-2">內閣重組改選中</div>
+        <div class="japan-text-naikaku-3">內閣重組改選中</div>
+        
+        <!-- Decoration -->
+        <div class="japan-rect3"></div>
+        
+        <!-- Government Button -->
+        <div class="japan-button2">
+            <div class="japan-text-fog">
+                政體<br>
+                <span class="sub-text">(Form of government)</span>
+            </div>
+        </div>
+
+        <!-- Prefecture Buttons -->
+        <div class="japan-prefectures">
+            <button class="pref-btn hokkaido" data-name="北海道 (Hokkaido)"></button>
+            <button class="pref-btn aomori" data-name="青森縣 (Aomori)"></button>
+            <button class="pref-btn iwate" data-name="岩手縣 (Iwate)"></button>
+            <button class="pref-btn miyagi" data-name="宮城縣 (Miyagi)"></button>
+            <button class="pref-btn akita" data-name="秋田縣 (Akita)"></button>
+            <button class="pref-btn yamagata" data-name="山形縣 (Yamagata)"></button>
+            <button class="pref-btn fukushima" data-name="福島縣 (Fukushima)"></button>
+            <button class="pref-btn ibaraki" data-name="茨城縣 (Ibaraki)"></button>
+            <button class="pref-btn tochigi" data-name="栃木縣 (Tochigi)"></button>
+            <button class="pref-btn gunma" data-name="群馬縣 (Gunma)"></button>
+            <button class="pref-btn saitama" data-name="埼玉縣 (Saitama)"></button>
+            <button class="pref-btn chiba" data-name="千葉縣 (Chiba)"></button>
+            <button class="pref-btn tokyo" data-name="東京都 (Tokyo)"></button>
+            <button class="pref-btn kanagawa" data-name="神奈川縣 (Kanagawa)"></button>
+            <button class="pref-btn niigata" data-name="新潟縣 (Niigata)"></button>
+            <button class="pref-btn ishikawa" data-name="石川縣 (Ishikawa)"></button>
+            <button class="pref-btn fukui" data-name="福井縣 (Fukui)"></button>
+            <button class="pref-btn yamanashi" data-name="山梨縣 (Yamanashi)"></button>
+            <button class="pref-btn nagano" data-name="長野縣 (Nagano)"></button>
+            <button class="pref-btn gifu" data-name="岐阜縣 (Gifu)"></button>
+            <button class="pref-btn shizuoka" data-name="靜岡縣 (Shizuoka)"></button>
+            <button class="pref-btn aichi" data-name="愛知縣 (Aichi)"></button>
+            <button class="pref-btn mie" data-name="三重縣 (Mie)"></button>
+            <button class="pref-btn shiga" data-name="滋賀縣 (Shiga)"></button>
+            <button class="pref-btn kyoto" data-name="京都府 (Kyoto)"></button>
+            <button class="pref-btn osaka" data-name="大阪府 (Osaka)"></button>
+            <button class="pref-btn hyogo" data-name="兵庫縣 (Hyogo)"></button>
+            <button class="pref-btn nara" data-name="奈良縣 (Nara)"></button>
+            <button class="pref-btn wakayama" data-name="和歌山縣 (Wakayama)"></button>
+            <button class="pref-btn tottori" data-name="鳥取縣 (Tottori)"></button>
+            <button class="pref-btn shimane" data-name="島根縣 (Shimane)"></button>
+            <button class="pref-btn okayama" data-name="岡山縣 (Okayama)"></button>
+            <button class="pref-btn hiroshima" data-name="廣島縣 (Hiroshima)"></button>
+            <button class="pref-btn yamaguchi" data-name="山口縣 (Yamaguchi)"></button>
+            <button class="pref-btn tokushima" data-name="德島縣 (Tokushima)"></button>
+            <button class="pref-btn kagawa" data-name="香川縣 (Kagawa)"></button>
+            <button class="pref-btn ehime" data-name="愛媛縣 (Ehime)"></button>
+            <button class="pref-btn kochi" data-name="高知縣 (Kochi)"></button>
+            <button class="pref-btn fukuoka" data-name="福岡縣 (Fukuoka)"></button>
+            <button class="pref-btn saga" data-name="佐賀縣 (Saga)"></button>
+            <button class="pref-btn nagasaki" data-name="長崎縣 (Nagasaki)"></button>
+            <button class="pref-btn kumamoto" data-name="熊本縣 (Kumamoto)"></button>
+            <button class="pref-btn oita" data-name="大分縣 (Oita)"></button>
+            <button class="pref-btn miyazaki" data-name="宮崎縣 (Miyazaki)"></button>
+            <button class="pref-btn kagoshima" data-name="鹿兒島縣 (Kagoshima)"></button>
+            <button class="pref-btn okinawa" data-name="沖繩縣 (Okinawa)"></button>
+            <button class="pref-btn toyama" data-name="富山縣 (Toyama)"></button>
+        </div>
+
+        <!-- Close Button -->
+        <a href="index.html" class="japan-close-btn" id="close-btn">
+            <div class="vector-cross"></div>
+        </a>
+    </div>
+  </div>
+    <script>
+      window.onload = () => {
+          const gate = document.getElementById('gateTransition');
+          setTimeout(() => {
+              gate.classList.add('gate-opening');
+          }, 100);
+      };
+
+      document.getElementById('close-btn').addEventListener('click', function(e) {
+          e.preventDefault();
+          const url = this.getAttribute('href');
+          const gate = document.getElementById('gateTransition');
+          gate.classList.remove('gate-opening');
+          setTimeout(() => {
+              window.location.href = url;
+          }, 1600);
+      });
+    </script>
+</body>
+</html>
